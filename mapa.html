@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Mapa | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    #map{
+      height: 68vh;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .leaflet-popup-content { margin: 10px 12px; }
+    .popup{
+      text-align:center;
+      min-width: 160px;
+    }
+    .popup img{
+      width:48px; height:48px; object-fit:contain;
+      display:block; margin: 0 auto 8px;
+    }
+    .popup .name{ font-weight:1000; }
+    .popup .city{ color: var(--muted); font-weight:800; font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="page">
+  <h1 class="reveal">Mapa dos Clubes</h1>
+  <p class="reveal">Clica num emblema para ver o clube.</p>
+
+  <div class="panel reveal">
+    <div id="map"></div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+(async () => {
+  const map = L.map("map").setView([54.2, -2], 6);
+
+  // Tema do mapa (OSM) - funciona bem em ambos; no dark podemos escurecer via filtro
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Dark mode -> aplica filtro ao tile pane (simples e eficaz)
+  function applyMapTheme(){
+    const pane = document.querySelector(".leaflet-tile-pane");
+    if (!pane) return;
+    if (document.body.classList.contains("dark")) {
+      pane.style.filter = "invert(0.92) hue-rotate(180deg) brightness(0.85) contrast(0.95)";
+    } else {
+      pane.style.filter = "";
+    }
+  }
+  applyMapTheme();
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.addEventListener("click", () => setTimeout(applyMapTheme, 0));
+
+  // carregar clubes
+  const res = await fetch("clubes.json", { cache: "no-store" });
+  const clubes = await res.json();
+
+  clubes.forEach(c => {
+    const icon = L.icon({
+      iconUrl: c.logo,
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+      popupAnchor: [0, -16]
+    });
+
+    const marker = L.marker([c.lat, c.lon], { icon }).addTo(map);
+
+    const popup = `
+      <div class="popup">
+        <img src="${c.logo}" alt="${c.team}">
+        <div class="name">${c.team}</div>
+        <div class="city">${c.city}</div>
+        <div style="margin-top:10px;">
+          <a class="btn-home" href="clube.html?id=${c.teamId ?? ""}" style="font-size:12px;padding:8px 10px;${c.teamId ? "" : "pointer-events:none;opacity:.55;"}">
+            Ver clube
+          </a>
+        </div>
+      </div>
+    `;
+    marker.bindPopup(popup);
+  });
+})();
+</script>
+
+</body>
+</html>

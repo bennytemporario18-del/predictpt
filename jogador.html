@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Jogador | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .wrap{ max-width:1100px; margin:0 auto; padding:90px 20px 80px; }
+    .box{ background: var(--card); border: 1px solid rgba(0,0,0,0.06); border-radius: 18px; padding: 18px; }
+    body.dark .box{ border:1px solid rgba(255,255,255,0.08); }
+    .name{ font-size:28px; font-weight:1000; }
+    .muted{ color:var(--muted); margin-top:6px; }
+    .stats{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .badge{ display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px;
+      background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.06); font-weight:900; font-size:13px; }
+    body.dark .badge{ background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.10); }
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    .btn{ display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:12px;
+      border:1px solid rgba(0,0,0,.12); background: var(--card); text-decoration:none; color:var(--text); font-weight:900; }
+    .btn:hover{ border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="wrap">
+  <div class="box reveal">
+    <div class="name" id="pName">Jogador</div>
+    <div class="muted">Clube: <strong id="pTeam">—</strong></div>
+
+    <div class="stats">
+      <div class="badge">⚽ Golos: <strong id="pGoals">—</strong></div>
+      <div class="badge">🅰️ Assistências: <strong id="pAssists">—</strong></div>
+      <div class="badge">🎯 Penáltis: <strong id="pPen">—</strong></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" id="clubBtn" href="#" style="display:none;">Ver clube</a>
+      <a class="btn" id="searchBtn" target="_blank" href="#">Pesquisar jogador</a>
+    </div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+(() => {
+  const p = new URLSearchParams(location.search);
+  const name = p.get("name") || "Jogador";
+  const team = p.get("team") || "—";
+  const teamId = p.get("teamId") || "";
+  const goals = p.get("goals") || "—";
+  const assists = p.get("assists") || "—";
+  const pen = p.get("pen") || "—";
+
+  document.getElementById("pName").textContent = name;
+  document.getElementById("pTeam").textContent = team;
+  document.getElementById("pGoals").textContent = goals;
+  document.getElementById("pAssists").textContent = assists;
+  document.getElementById("pPen").textContent = pen;
+
+  const clubBtn = document.getElementById("clubBtn");
+  if (teamId) {
+    clubBtn.href = `clube.html?id=${encodeURIComponent(teamId)}`;
+    clubBtn.style.display = "inline-flex";
+  }
+
+  document.getElementById("searchBtn").href =
+    `https://www.google.com/search?q=${encodeURIComponent(name + " Premier League")}`;
+})();
+</script>
+
+</body>
+</html>

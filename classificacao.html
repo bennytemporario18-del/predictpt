@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Classificação | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="page">
+  <h1 class="reveal">Classificação</h1>
+  <p class="reveal" id="meta">A carregar…</p>
+
+  <div class="panel reveal">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Clube</th>
+          <th>P</th>
+          <th>J</th>
+          <th>V</th>
+          <th>E</th>
+          <th>D</th>
+          <th>GM</th>
+          <th>GS</th>
+          <th>DG</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+(async () => {
+  const meta = document.getElementById("meta");
+  const tbody = document.querySelector("#tbl tbody");
+
+  try{
+    const res = await fetch(`/api/football?endpoint=${encodeURIComponent("competitions/PL/standings")}`, { cache:"no-store" });
+    const data = await res.json();
+
+    const season = data?.filters?.season ?? "—";
+    const md = data?.season?.currentMatchday ?? "—";
+    meta.textContent = `Época ${season} • Jornada ${md}`;
+
+    const table = data?.standings?.[0]?.table || [];
+    tbody.innerHTML = "";
+
+    table.forEach(r => {
+      tbody.insertAdjacentHTML("beforeend", `
+        <tr>
+          <td><strong>${r.position}</strong></td>
+          <td>
+            <a href="clube.html?id=${r.team.id}" style="text-decoration:none;font-weight:1000;">
+              <img src="${r.team.crest}" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:8px;">
+              ${r.team.shortName}
+            </a>
+          </td>
+          <td><strong>${r.points}</strong></td>
+          <td>${r.playedGames}</td>
+          <td>${r.won}</td>
+          <td>${r.draw}</td>
+          <td>${r.lost}</td>
+          <td>${r.goalsFor}</td>
+          <td>${r.goalsAgainst}</td>
+          <td>${r.goalDifference}</td>
+        </tr>
+      `);
+    });
+
+  } catch(e){
+    console.error(e);
+    meta.textContent = "Erro a carregar classificação.";
+  }
+})();
+</script>
+
+</body>
+</html>

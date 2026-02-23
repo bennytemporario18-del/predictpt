@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>PredictPt - Premier League</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <a href="index.html" aria-label="PredictPt">
+      <img src="assets/logo.png" alt="PredictPt">
+    </a>
+  </div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button" aria-label="Alternar modo escuro/claro">🌙</button>
+</header>
+
+<section class="hero reveal">
+  <h1>A Premier League como nunca a viste.</h1>
+  <p>Dados reais • Estatísticas atualizadas • Visual premium</p>
+</section>
+
+<section class="cards reveal" style="max-width:1100px;margin:0 auto 40px;padding:0 20px;">
+  <div class="card" style="grid-column:1/-1; cursor:default;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;">Jogos de Hoje</h2>
+        <p id="matchesMeta" style="margin-top:6px; color: var(--muted);">A carregar…</p>
+      </div>
+      <span class="pill-home" id="matchesPill" style="display:none;">Premier League</span>
+    </div>
+    <div id="todayMatches" class="matches-grid"></div>
+  </div>
+</section>
+
+<section class="cards reveal">
+  <div class="card" onclick="location.href='mapa.html'">
+    <h2>Mapa Interativo</h2>
+    <p>Explora os clubes em Inglaterra com emblemas e posições.</p>
+  </div>
+  <div class="card" onclick="location.href='classificacao.html'">
+    <h2>Classificação Atual</h2>
+    <p>Tabela real e atualizada automaticamente.</p>
+  </div>
+  <div class="card" onclick="location.href='noticias.html'">
+    <h2>Últimas Notícias</h2>
+    <p>Notícias reais via feed (RSS) e pesquisa.</p>
+  </div>
+</section>
+
+<section class="cards reveal" style="max-width:1100px;margin:0 auto 40px;padding:0 20px;">
+  <div class="card" style="grid-column:1/-1; cursor:default;">
+    <h2 style="margin:0;">Top 4 (ao vivo)</h2>
+    <p id="topMeta" style="margin-top:6px; color: var(--muted);">A carregar…</p>
+    <div id="top4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;"></div>
+  </div>
+</section>
+
+<section class="cards reveal" style="max-width:1100px;margin:0 auto 80px;padding:0 20px;">
+  <div class="card" style="grid-column:1/-1; cursor:default;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;">Melhores Marcadores (Top 20)</h2>
+        <p id="scorersMeta" style="margin-top:6px; color: var(--muted);">A carregar…</p>
+      </div>
+      <a href="marcadores.html" class="btn-home">Ver tudo</a>
+    </div>
+    <div id="topScorers" class="scorers-grid"></div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>

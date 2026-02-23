@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Marcadores | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="page">
+  <h1 class="reveal">Melhores Marcadores</h1>
+  <p class="reveal" id="meta">A carregar…</p>
+
+  <div class="panel reveal">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jogador</th>
+          <th>Clube</th>
+          <th>Golos</th>
+          <th>Assistências</th>
+          <th>Pen.</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+(async () => {
+  const meta = document.getElementById("meta");
+  const tbody = document.querySelector("#tbl tbody");
+
+  try{
+    const res = await fetch(`/api/football?endpoint=${encodeURIComponent("competitions/PL/scorers")}`, { cache:"no-store" });
+    const data = await res.json();
+
+    const season = data?.filters?.season ?? "—";
+    const scorers = data?.scorers || [];
+    const top = scorers.slice(0, 20);
+
+    meta.textContent = `Época ${season} • Top ${top.length}`;
+
+    tbody.innerHTML = "";
+    top.forEach((s, i) => {
+      const player = s.player?.name ?? "—";
+      const team = s.team?.shortName ?? s.team?.name ?? "—";
+      const teamId = s.team?.id ?? "";
+      const goals = s.goals ?? "—";
+      const assists = (s.assists === null || s.assists === undefined) ? "—" : s.assists;
+      const pen = (s.penalties === null || s.penalties === undefined) ? "—" : s.penalties;
+
+      const url = `jogador.html?name=${encodeURIComponent(player)}&teamId=${encodeURIComponent(teamId)}&goals=${encodeURIComponent(goals)}&assists=${encodeURIComponent(assists)}&pen=${encodeURIComponent(pen)}&team=${encodeURIComponent(team)}`;
+
+      tbody.insertAdjacentHTML("beforeend", `
+        <tr>
+          <td><strong>${i+1}</strong></td>
+          <td><a href="${url}" style="text-decoration:none;font-weight:1000;">${player}</a></td>
+          <td>${teamId ? `<a href="clube.html?id=${teamId}" style="text-decoration:none;font-weight:1000;">${team}</a>` : team}</td>
+          <td><strong>${goals}</strong></td>
+          <td>${assists}</td>
+          <td>${pen}</td>
+        </tr>
+      `);
+    });
+
+  } catch(e){
+    console.error(e);
+    meta.textContent = "Erro a carregar marcadores.";
+  }
+})();
+</script>
+
+</body>
+</html>

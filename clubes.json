@@ -1,0 +1,162 @@
+[
+    {
+      "teamId": 57,
+      "team": "Arsenal",
+      "city": "London",
+      "lat": 51.555,
+      "lon": -0.108611,
+      "logo": "https://crests.football-data.org/57.png"
+    },
+    {
+      "teamId": 58,
+      "team": "Aston Villa",
+      "city": "Birmingham",
+      "lat": 52.509,
+      "lon": -1.884,
+      "logo": "https://crests.football-data.org/58.png"
+    },
+    {
+      "teamId": 1044,
+      "team": "Bournemouth",
+      "city": "Bournemouth",
+      "lat": 50.735,
+      "lon": -1.838,
+      "logo": "https://crests.football-data.org/1044.png"
+    },
+    {
+      "teamId": 402,
+      "team": "Brentford",
+      "city": "London",
+      "lat": 51.49,
+      "lon": -0.28,
+      "logo": "https://crests.football-data.org/402.png"
+    },
+    {
+      "teamId": 397,
+      "team": "Brighton & Hove Albion",
+      "city": "Brighton",
+      "lat": 50.861,
+      "lon": -0.083,
+      "logo": "https://crests.football-data.org/397.png"
+    },
+    {
+      "teamId": 328,
+      "team": "Burnley",
+      "city": "Burnley",
+      "lat": 53.789,
+      "lon": -2.23,
+      "logo": "https://crests.football-data.org/328.png"
+    },
+    {
+      "teamId": 61,
+      "team": "Chelsea",
+      "city": "London",
+      "lat": 51.481,
+      "lon": -0.191,
+      "logo": "https://crests.football-data.org/61.png"
+    },
+    {
+      "teamId": 354,
+      "team": "Crystal Palace",
+      "city": "London",
+      "lat": 51.398,
+      "lon": -0.085,
+      "logo": "https://crests.football-data.org/354.png"
+    },
+    {
+      "teamId": 62,
+      "team": "Everton",
+      "city": "Liverpool",
+      "lat": 53.438,
+      "lon": -2.966,
+      "logo": "https://crests.football-data.org/62.png"
+    },
+    {
+      "teamId": 63,
+      "team": "Fulham",
+      "city": "London",
+      "lat": 51.475,
+      "lon": -0.224,
+      "logo": "https://crests.football-data.org/63.png"
+    },
+    {
+      "teamId": 341,
+      "team": "Leeds United",
+      "city": "Leeds",
+      "lat": 53.777,
+      "lon": -1.572,
+      "logo": "https://crests.football-data.org/341.png"
+    },
+    {
+      "teamId": 64,
+      "team": "Liverpool",
+      "city": "Liverpool",
+      "lat": 53.430829,
+      "lon": -2.960832,
+      "logo": "https://crests.football-data.org/64.png"
+    },
+    {
+      "teamId": 65,
+      "team": "Manchester City",
+      "city": "Manchester",
+      "lat": 53.483959,
+      "lon": -2.244644,
+      "logo": "https://crests.football-data.org/65.png"
+    },
+    {
+      "teamId": 66,
+      "team": "Manchester United",
+      "city": "Manchester",
+      "lat": 53.463,
+      "lon": -2.291,
+      "logo": "https://crests.football-data.org/66.png"
+    },
+    {
+      "teamId": 67,
+      "team": "Newcastle United",
+      "city": "Newcastle upon Tyne",
+      "lat": 54.975,
+      "lon": -1.621,
+      "logo": "https://crests.football-data.org/67.png"
+    },
+    {
+      "teamId": 351,
+      "team": "Nottingham Forest",
+      "city": "Nottingham",
+      "lat": 52.939,
+      "lon": -1.132,
+      "logo": "https://crests.football-data.org/351.png"
+    },
+    {
+      "teamId": 71,
+      "team": "Sunderland",
+      "city": "Sunderland",
+      "lat": 54.906,
+      "lon": -1.382,
+      "logo": "https://crests.football-data.org/71.png"
+    },
+    {
+      "teamId": 73,
+      "team": "Tottenham Hotspur",
+      "city": "London",
+      "lat": 51.604,
+      "lon": -0.066,
+      "logo": "https://crests.football-data.org/73.png"
+    },
+    {
+      "teamId": 563,
+      "team": "West Ham United",
+      "city": "London",
+      "lat": 51.538,
+      "lon": 0.016,
+      "logo": "https://crests.football-data.org/563.png"
+    },
+    {
+      "teamId": 76,
+      "team": "Wolverhampton Wanderers",
+      "city": "Wolverhampton",
+      "lat": 52.59,
+      "lon": -2.13,
+      "logo": "https://crests.football-data.org/76.png"
+    }
+  ]

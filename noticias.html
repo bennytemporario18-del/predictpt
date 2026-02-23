@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Notícias | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .news-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .news-card{
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 16px;
+      padding: 14px;
+      transition:.25s ease;
+    }
+    body.dark .news-card{ background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); }
+    .news-card:hover{ transform: translateY(-3px); border-color: rgba(225,6,0,0.25); }
+    .news-title{ font-weight:1000; margin:0; font-size:14px; line-height:1.25; }
+    .news-meta{ margin-top:8px; color:var(--muted); font-weight:800; font-size:12px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="page">
+  <h1 class="reveal">Notícias</h1>
+  <p class="reveal" id="meta">Fontes públicas (RSS). A carregar…</p>
+
+  <div class="panel reveal">
+    <div id="news" class="news-grid"></div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+(async () => {
+  const meta = document.getElementById("meta");
+  const news = document.getElementById("news");
+
+  // Usamos um conversor RSS->JSON público (para demo escolar)
+  // Se quiseres 100% controlado, depois fazemos serverless também.
+  const rss = encodeURIComponent("https://www.premierleague.com/news/rss");
+  const url = `https://api.rss2json.com/v1/api.json?rss_url=${rss}`;
+
+  try{
+    const r = await fetch(url, { cache:"no-store" });
+    const data = await r.json();
+    const items = data?.items || [];
+
+    if (!items.length) {
+      meta.textContent = "Sem notícias disponíveis agora.";
+      return;
+    }
+
+    meta.textContent = `Premier League • ${items.length} notícias`;
+
+    news.innerHTML = items.slice(0, 12).map(it => `
+      <a class="news-card" href="${it.link}" target="_blank" style="text-decoration:none;color:inherit;">
+        <h3 class="news-title">${it.title}</h3>
+        <div class="news-meta">${(it.pubDate || "").slice(0, 10)} • ${it.author || "Premier League"}</div>
+      </a>
+    `).join("");
+
+  } catch(e){
+    console.error(e);
+    meta.textContent = "Erro a carregar notícias.";
+    news.innerHTML = `<div style="color:var(--muted);font-weight:800;">Não foi possível carregar o feed agora.</div>`;
+  }
+})();
+</script>
+
+</body>
+</html>

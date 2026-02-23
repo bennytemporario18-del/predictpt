@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Jogo | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .wrap{ max-width:1100px; margin:0 auto; padding:90px 20px 80px; }
+    .box{ background: var(--card); border: 1px solid rgba(0,0,0,0.06); border-radius: 18px; padding: 18px; }
+    body.dark .box{ border:1px solid rgba(255,255,255,0.08); }
+    .title{ font-size:26px; font-weight:1000; }
+    .muted{ color: var(--muted); margin-top:6px; }
+    .scoreline{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; flex-wrap:wrap; font-weight:1000; font-size:18px; }
+    .score{ padding:10px 14px; border-radius:14px; border: 1px solid rgba(0,0,0,0.10); background: rgba(0,0,0,0.03); min-width:120px; text-align:center; }
+    body.dark .score{ border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="wrap">
+  <div class="box reveal">
+    <div class="title" id="matchTitle">A carregar…</div>
+    <div class="muted" id="matchMeta">—</div>
+    <div class="scoreline" id="scoreLine"></div>
+    <div class="muted" id="extra" style="margin-top:12px;"></div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id");
+  const title = document.getElementById("matchTitle");
+  const meta = document.getElementById("matchMeta");
+  const scoreLine = document.getElementById("scoreLine");
+  const extra = document.getElementById("extra");
+
+  if (!id) {
+    title.textContent = "Falta o ID do jogo";
+    meta.textContent = "Usa: jogo.html?id=12345";
+    return;
+  }
+
+  const res = await fetch(`/api/football?endpoint=${encodeURIComponent(`matches/${id}`)}`, { cache:"no-store" });
+  const data = await res.json();
+
+  const home = data?.homeTeam?.shortName || data?.homeTeam?.name || "—";
+  const away = data?.awayTeam?.shortName || data?.awayTeam?.name || "—";
+
+  title.textContent = `${home} vs ${away}`;
+
+  const d = data?.utcDate ? new Date(data.utcDate) : null;
+  meta.textContent = `Premier League • ${d ? d.toLocaleDateString("pt-PT") : "—"} • ${d ? d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"}) : "—"} • ${data?.status || "—"}`;
+
+  const ft = data?.score?.fullTime;
+  const hs = ft?.home;
+  const as = ft?.away;
+  const score = (hs !== null && hs !== undefined && as !== null && as !== undefined) ? `${hs} - ${as}` : "—";
+
+  scoreLine.innerHTML = `
+    <a href="clube.html?id=${data.homeTeam?.id}" style="text-decoration:none;color:inherit;font-weight:1000;">${home}</a>
+    <div class="score">${score}</div>
+    <a href="clube.html?id=${data.awayTeam?.id}" style="text-decoration:none;color:inherit;font-weight:1000;">${away}</a>
+  `;
+
+  const ref = data?.referees?.[0]?.name || "—";
+  extra.textContent = `Jornada: ${data?.matchday ?? "—"} • Árbitro: ${ref}`;
+})();
+</script>
+
+</body>
+</html>

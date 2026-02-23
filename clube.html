@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Clube | PredictPt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .club-head{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .crest{ width:56px; height:56px; object-fit:contain; }
+    .club-name{ font-size:28px; font-weight:1000; margin:0; }
+    .chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .chip{ display:inline-flex; gap:6px; align-items:center; padding:8px 10px; border-radius:999px; border:1px solid var(--border);
+      background: color-mix(in srgb, var(--card) 70%, transparent); font-weight:900; font-size:12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html"><img src="assets/logo.png" alt="PredictPt"></a></div>
+  <nav>
+    <a href="mapa.html">Mapa</a>
+    <a href="classificacao.html">Classificação</a>
+    <a href="noticias.html">Notícias</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙</button>
+</header>
+
+<main class="page">
+  <div class="panel reveal">
+    <div class="club-head">
+      <img id="crest" class="crest" src="" alt="">
+      <div>
+        <h1 class="club-name" id="name">Clube</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-weight:800;" id="sub">—</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:14px"></div>
+
+  <div class="panel reveal">
+    <h2 style="margin:0 0 10px;font-size:16px;font-weight:1000;">Últimos / Próximos jogos</h2>
+    <div id="matches" style="color:var(--muted);font-weight:800;">A carregar…</div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id");
+  const nameEl = document.getElementById("name");
+  const subEl = document.getElementById("sub");
+  const crestEl = document.getElementById("crest");
+  const chipsEl = document.getElementById("chips");
+  const matchesEl = document.getElementById("matches");
+
+  if (!id) {
+    nameEl.textContent = "Falta o id do clube";
+    subEl.textContent = "Ex: clube.html?id=57";
+    matchesEl.textContent = "—";
+    return;
+  }
+
+  try {
+    // 1) buscar dados do clube
+    const teamRes = await fetch(`/api/football?endpoint=${encodeURIComponent(`teams/${id}`)}`, { cache:"no-store" });
+    const team = await teamRes.json();
+
+    nameEl.textContent = team?.shortName || team?.name || "Clube";
+    subEl.textContent = [team?.area?.name, team?.venue].filter(Boolean).join(" • ") || "Premier League";
+    crestEl.src = team?.crest || "";
+    crestEl.alt = team?.name || "Clube";
+
+    const chips = [];
+    if (team?.founded) chips.push(`Fundado: ${team.founded}`);
+    if (team?.clubColors) chips.push(team.clubColors);
+    if (team?.website) chips.push(team.website.replace(/^https?:\/\//,""));
+
+    chipsEl.innerHTML = chips.map(t => `<span class="chip">${t}</span>`).join("");
+
+    // 2) jogos do clube
+    const mRes = await fetch(`/api/football?endpoint=${encodeURIComponent(`teams/${id}/matches?status=SCHEDULED,FINISHED&limit=10`)}`, { cache:"no-store" });
+    const mData = await mRes.json();
+    const list = Array.isArray(mData?.matches) ? mData.matches : [];
+
+    if (!list.length) {
+      matchesEl.textContent = "Sem jogos disponíveis.";
+      return;
+    }
+
+    // ordenar por data
+    list.sort((a,b) => (a.utcDate||"").localeCompare(b.utcDate||""));
+
+    matchesEl.innerHTML = `
+      <div style="display:grid;gap:10px;">
+        ${list.map(m => {
+          const d = m.utcDate ? new Date(m.utcDate) : null;
+          const date = d ? d.toLocaleDateString("pt-PT") : "—";
+          const time = d ? d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"}) : "—";
+
+          const home = m.homeTeam?.shortName || m.homeTeam?.name || "—";
+          const away = m.awayTeam?.shortName || m.awayTeam?.name || "—";
+
+          const ft = m.score?.fullTime;
+          const hs = ft?.home;
+          const as = ft?.away;
+          const score = (hs !== null && hs !== undefined && as !== null && as !== undefined) ? `${hs}-${as}` : "—";
+
+          const badge = m.status === "FINISHED" ? "Final" : "Agendado";
+
+          return `
+            <a class="match-card" href="jogo.html?id=${m.id}" style="text-decoration:none;color:inherit;">
+              <div class="match-top">
+                <div class="match-time">${date} • ${time}</div>
+                <div class="match-badge">${badge}</div>
+              </div>
+              <div class="match-teams" style="margin-top:10px;">
+                <div class="match-team"><span class="tname">${home}</span></div>
+                <div class="match-score">${score}</div>
+                <div class="match-team"><span class="tname">${away}</span></div>
+              </div>
+            </a>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+  } catch (e) {
+    console.error(e);
+    nameEl.textContent = "Erro a carregar clube";
+    matchesEl.textContent = "Tenta novamente.";
+  }
+})();
+</script>
+
+</body>
+</html>
